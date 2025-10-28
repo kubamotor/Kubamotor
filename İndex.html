@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KUBA Newcity 125 Kampanya Sayfası</title>
+    <style>
+        /* Genel Stil Ayarları (Mobile First) */
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f4f4; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; background-color: #fff; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1, h2, h3 { margin-top: 0; }
+
+        /* I. Üst Bölüm (Header) */
+        .header { display: flex; justify-content: space-between; align-items: center; padding: 10px 15px; border-bottom: 1px solid #eee; position: sticky; top: 0; background-color: #fff; z-index: 100; }
+        .logo { font-size: 1.5em; font-weight: bold; color: #DC143C; text-align: center; flex-grow: 1; }
+        .icons a { margin-left: 15px; text-decoration: none; color: #333; font-size: 1.2em; }
+        .fast-bar { background-color: #ffda00; color: #333; text-align: center; padding: 5px 0; font-size: 0.85em; font-weight: 500; white-space: nowrap; overflow: hidden; }
+
+        /* II. Ana Ürün ve Kampanya Odak Alanı */
+        .product-area { padding: 15px; }
+        .title-group h1 { font-size: 1.8em; margin-bottom: 5px; }
+        .rating { color: gold; font-size: 1.1em; margin-bottom: 10px; }
+        .price-group { margin: 20px 0; }
+        .old-price { font-size: 1.1em; color: #999; text-decoration: line-through; }
+        .campaign-price { font-size: 2.5em; color: #DC143C; font-weight: 700; line-height: 1; margin: 5px 0; }
+        .installment-option { font-size: 0.85em; color: #555; margin-top: 5px; }
+        
+        /* Geri Sayım Sayacı */
+        .countdown { background-color: #f8d7da; color: #721c24; padding: 8px 10px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 20px; font-size: 0.9em; }
+        .timer-unit { margin: 0 5px; }
+        
+        /* Renk Seçimi */
+        .color-options { display: flex; gap: 10px; margin-bottom: 20px; }
+        .color-circle { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #ccc; cursor: pointer; transition: border-color 0.2s; }
+        .color-circle:hover, .color-circle.selected { border-color: #DC143C; }
+        .color-circle.black { background-color: #000; }
+        .color-circle.white { background-color: #fff; border-color: #000; }
+        .color-circle.navy { background-color: #000080; }
+
+        /* Sabit Sepete Ekle Butonu */
+        .fixed-cart-bar { position: sticky; bottom: 0; background-color: #fff; padding: 10px 15px; border-top: 1px solid #eee; box-shadow: 0 -2px 5px rgba(0,0,0,0.1); z-index: 100; }
+        .add-to-cart-btn { width: 100%; padding: 15px; background-color: #28a745; color: white; border: none; border-radius: 8px; font-size: 1.1em; font-weight: bold; text-transform: uppercase; cursor: pointer; }
+
+        /* III. Ürün Detayları ve Güven */
+        .details-section { padding: 15px; }
+        .highlights { list-style: none; padding: 0; }
+        .highlights li { padding: 10px 0; border-bottom: 1px dotted #eee; font-size: 0.95em; }
+        .video-embed { width: 100%; height: 200px; background-color: #000; color: white; display: flex; justify-content: center; align-items: center; font-size: 2em; margin-top: 15px; margin-bottom: 20px; }
+        .toggle-section { border: 1px solid #eee; margin-bottom: 10px; border-radius: 4px; }
+        .toggle-header { padding: 15px; font-weight: bold; cursor: pointer; display: flex; justify-content: space-between; align-items: center; background-color: #f9f9f9; }
+        .toggle-content { padding: 15px; border-top: 1px solid #eee; display: none; }
+        .tech-table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+        .tech-table td { padding: 8px 0; border-bottom: 1px dotted #eee; }
+        .tech-table td:first-child { font-weight: 500; width: 40%; }
+        
+        /* IV. Diğer Kuba Modelleri (Cross-Sell) */
+        .cross-sell-section { padding: 15px 0 15px 15px; background-color: #f9f9f9; }
+        .cross-sell-header { margin-bottom: 15px; padding-right: 15px; }
+        .model-gallery { display: flex; overflow-x: scroll; -webkit-overflow-scrolling: touch; gap: 15px; padding-bottom: 10px; }
+        .model-card { flex: 0 0 160px; background-color: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .model-img { width: 100%; height: 100px; background-color: #ddd; display: flex; justify-content: center; align-items: center; color: #555; }
+        .model-info { padding: 10px; }
+        .model-info h4 { font-size: 1em; margin: 0 0 5px 0; }
+        .model-info p { font-size: 0.8em; color: #DC143C; font-weight: bold; margin: 0; }
+        .all-models-btn { display: block; width: calc(100% - 30px); margin: 15px 15px 0 15px; padding: 10px; text-align: center; background-color: #f0f0f0; border-radius: 4px; text-decoration: none; color: #333; font-weight: 500; }
+
+        /* V. Sayfa Sonu (Footer) */
+        .footer { background-color: #333; color: #fff; padding: 20px 15px; font-size: 0.9em; }
+        .footer-links { margin-bottom: 20px; }
+        .footer-links div { margin-bottom: 10px; }
+        .footer-links a { display: block; color: #ccc; text-decoration: none; padding: 5px 0; }
+        .contact-info { margin-top: 15px; border-top: 1px solid #555; padding-top: 15px; }
+        .contact-info a { color: #fff; text-decoration: none; font-weight: bold; }
+        .copyright { text-align: center; margin-top: 20px; font-size: 0.8em; color: #777; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <div class="header">
+            <div class="icons"><a href="#">☰</a></div>
+            <div class="logo">KUBA MOTOR</div>
+            <div class="icons"><a href="#">❤️</a><a href="#">🛒</a></div>
+        </div>
+        <div class="fast-bar">🚚 Bugün sipariş ver, 3 gün içinde yolda!</div>
+
+        <div class="product-area">
+            <div class="title-group">
+                <h1>Newcity 125 <small>(2025 Model)</small></h1>
+                <div class="rating">⭐⭐⭐⭐⭐ (4.8/5) - 345 Yorum</div>
+            </div>
+
+            <div class="image-gallery" style="width: 100%; height: 250px; background-color: #ddd; display: flex; justify-content: center; align-items: center; margin-bottom: 15px; position: relative;">
+                🖼️ Yüksek Çözünürlüklü Motor Görseli
+                <div style="position: absolute; bottom: 10px; display: flex; gap: 5px;">
+                    <div class="color-dot selected" style="width: 8px; height: 8px; border-radius: 50%; background-color: #000; border: 1px solid #DC143C;"></div>
+                    <div class="color-dot" style="width: 8px; height: 8px; border-radius: 50%; background-color: #fff; border: 1px solid #000;"></div>
+                    <div class="color-dot" style="width: 8px; height: 8px; border-radius: 50%; background-color: #000080; border: 1px solid #000080;"></div>
+                </div>
+            </div>
+
+            <div class="price-group">
+                <div class="old-price">~~100.000 TL~~</div>
+                <div class="campaign-price">89.000 TL</div>
+                <div class="installment-option">Ayda Sadece 7.416 TL'den Başlayan Taksitlerle!</div>
+            </div>
+
+            <div class="countdown">
+                ⏳ BU FIRSAT BİTİYOR: 10.11.2025 Tarihine Kadar!
+                <span class="timer-unit" id="days">00 Gün</span>
+                <span class="timer-unit" id="hours">00 Saat</span>
+                <span class="timer-unit" id="minutes">00 Dakika</span>
+            </div>
+            
+            <h3>Renk Seçimi</h3>
+            <div class="color-options">
+                <div class="color-circle black selected" title="Siyah"></div>
+                <div class="color-circle white" title="Beyaz"></div>
+                <div class="color-circle navy" title="Lacivert"></div>
+            </div>
+        </div>
+
+        <div class="details-section">
+            <h2>Öne Çıkanlar: Neden Newcity 125?</h2>
+            <ul class="highlights">
+                <li>⛽ Ekonomik Tüketim (Şehir içi kullanımda en uygun yakıt)</li>
+                <li>🛣️ Güçlü 125cc Performansı (Şehir içi ve kısa mesafelerde ideal güç)</li>
+                <li>🛡️ 2 Yıl Resmi Kuba Garantisi (Tüm Türkiye'de yetkili servis ağı)</li>
+                <li>💳 Vade Farksız Taksit İmkanı (Belirli kartlara özel 9 taksit)</li>
+            </ul>
+
+            <div class="video-embed">
+                ▶️ Newcity 125 Tanıtım Videosu
+            </div>
+
+            <div class="toggle-section">
+                <div class="toggle-header" onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'block' ? 'none' : 'block'">
+                    Detaylı Teknik Özellikler <span>+</span>
+                </div>
+                <div class="toggle-content" style="display: none;">
+                    <table class="tech-table">
+                        <tr><td>Silindir Hacmi</td><td>125 cc</td></tr>
+                        <tr><td>Yakıt Tipi</td><td>Benzin</td></tr>
+                        <tr><td>Şasi Tipi</td><td>Çelik Boru</td></tr>
+                        <tr><td>Ağırlık (Boş)</td><td>110 kg</td></tr>
+                        <tr><td>Maksimum Güç</td><td>8.5 Hp @ 7500 rpm</td></tr>
+                    </table>
+                </div>
+            </div>
+            
+        </div>
+
+        <div class="cross-sell-section">
+            <h2 class="cross-sell-header">🛵 Bunlara da Göz Atın: Kuba'dan Alternatifler</h2>
+            <div class="model-gallery">
+                <div class="model-card">
+                    <div class="model-img">KUBA TK03 (Touring)</div>
+                    <div class="model-info">
+                        <h4>KUBA TK03</h4>
+                        <p>145.000 TL</p>
+                        <small>"Uzun Yolların Kralı"</small>
+                    </div>
+                </div>
+                <div class="model-card">
+                    <div class="model-img">KUBA BRILLIANT 125</div>
+                    <div class="model-info">
+                        <h4>BRILLIANT 125</h4>
+                        <p>95.000 TL</p>
+                        <small>"Konfor ve Stil Bir Arada"</small>
+                    </div>
+                </div>
+                <div class="model-card">
+                    <div class="model-img">KUBA RODOS 50 (Cub)</div>
+                    <div class="model-info">
+                        <h4>KUBA RODOS 50</h4>
+                        <p>75.000 TL</p>
+                        <small>"Şehrin En Pratiği, Ehliyete Gerek Yok"</small>
+                    </div>
+                </div>
+                <div class="model-card">
+                    <div class="model-img">KUBA E-VİTA (Elektrikli)</div>
+                    <div class="model-info">
+                        <h4>KUBA E-VİTA</h4>
+                        <p>60.000 TL</p>
+                        <small>"Sessiz ve Çevreci"</small>
+                    </div>
+                </div>
+            </div>
+            <a href="#" class="all-models-btn">➡️ Tüm Kuba Modellerini Gör</a>
+        </div>
+
+        <div class="footer">
+            <div class="footer-links">
+                <div>
+                    <strong>Müşteri Hizmetleri</strong>
+                    <a href="#">Canlı Destek</a>
+                    <a href="#">Sıkça Sorulan Sorular</a>
+                    <a href="#">İade ve Değişim</a>
+                </div>
+                <div>
+                    <strong>Şirket Bilgisi</strong>
+                    <a href="#">Bayilerimiz (Harita)</a>
+                    <a href="#">Kurumsal</a>
+                    <a href="#">Kariyer</a>
+                </div>
+            </div>
+            <div class="contact-info">
+                📞 <a href="tel:+90XXXXXXXXXX">+90 (XXX) XXX XX XX (Tıkla-Ara)</a>
+            </div>
+            <div class="copyright">
+                © 2025 Kuba Motor E-Ticaret
+            </div>
+        </div>
+        
+        <div class="fixed-cart-bar">
+            <button class="add-to-cart-btn">HEMEN SEPETE EKLE</button>
+        </div>
+
+    </div>
+
+    <script>
+        // Geri Sayım Sayacı İşlevi Simülasyonu
+        function updateCountdown() {
+            const endDate = new Date("November 10, 2025 00:00:00").getTime();
+            const now = new Date().getTime();
+            const distance = endDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+            document.getElementById("days").innerHTML = (days < 10 ? '0' + days : days) + " Gün";
+            document.getElementById("hours").innerHTML = (hours < 10 ? '0' + hours : hours) + " Saat";
+            document.getElementById("minutes").innerHTML = (minutes < 10 ? '0' + minutes : minutes) + " Dakika";
+
+            if (distance < 0) {
+                clearInterval(interval);
+                document.querySelector(".countdown").innerHTML = "KAMPANYA SONA ERDİ";
+            }
+        }
+
+        // Renk Seçim Etkileşimi
+        document.querySelectorAll('.color-circle').forEach(circle => {
+            circle.addEventListener('click', function() {
+                document.querySelectorAll('.color-circle').forEach(c => c.classList.remove('selected'));
+                this.classList.add('selected');
+                alert(this.title + " rengi seçildi. Görsel değişimi burada tetiklenir.");
+            });
+        });
+
+        // Sayacın her saniye güncellenmesi
+        const interval = setInterval(updateCountdown, 1000);
+        updateCountdown(); // Sayfa yüklenir yüklenmez çalıştır
+
+    </script>
+</body>
+</html>
